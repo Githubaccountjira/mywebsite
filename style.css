@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    color: #333;
+    overflow-x: hidden;
+}
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+header.scrolled {
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.98);
+}
+header h1 {
+    text-align: center;
+    font-size: 2em;
+    color: #ff6b9d;
+    animation: fadeIn 1s ease-in;
+}
+nav {
+    text-align: center;
+    margin-top: 10px;
+}
+nav a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: #ff6b9d;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background-color: #ff6b9d;
+    transition: all 0.3s ease;
+}
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+nav a:hover {
+    color: #fecfef;
+}
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('https://via.placeholder.com/1920x1080/ff9a9e/ffffff?text=Welcome+to+My+World') no-repeat center center/cover;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+.hero-content {
+    z-index: 2;
+    color: white;
+    animation: slideUp 1.5s ease-out;
+}
+.hero h2 {
+    font-size: 4em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+.hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #ff6b9d;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+.btn:hover {
+    background: #fecfef;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+.content {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1s ease-out 0.5s both;
+}
+.content h2 {
+    color: #ff6b9d;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+.personal-info {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ff6b9d;
+}
+.personal-info h2 {
+    font-size: 2em;
+    color: #ff6b9d;
+    margin-bottom: 10px;
+}
+.personal-info p {
+    font-size: 1.1em;
+    color: #666;
+}
+.section {
+    margin-bottom: 30px;
+}
+.section h3 {
+    color: #ff6b9d;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    border-left: 5px solid #ff6b9d;
+    padding-left: 10px;
+}
+.section ul {
+    list-style: none;
+    padding-left: 0;
+}
+.section li {
+    background: #f9f9f9;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+.section li:hover {
+    transform: translateY(-5px);
+}
+.skills li {
+    display: inline-block;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #fecfef 100%);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+.feature {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #fecfef 0%, #ff9a9e 100%);
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.feature:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+.feature img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+.feature h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+.feature p {
+    color: #666;
+}
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #666;
+    margin-top: 50px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeInUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@media (max-width: 768px) {
+    .hero h2 { font-size: 2.5em; }
+    .hero p { font-size: 1.2em; }
+    .content { margin: 40px 20px; padding: 20px; }
+}
